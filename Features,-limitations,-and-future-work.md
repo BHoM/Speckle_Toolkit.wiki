@@ -36,14 +36,14 @@ This is done more or less using the SpeckleCore serialiser to serialise bhom dat
 
 # Limitations and possible future work
 
-## Restriction: not all BHoM Objects have geometry
+## Restriction: not all BHoM objects have geometry
 
 The mechanism explained above (the "workaround" that uses a Speckle geometry as a host for the BHoM data) is required because Speckle reasons first of all in terms of geometry. During this Toolkit first development, there was no way for speckle to host non-geometrical data. Therefore, anything uploaded to Speckle needs to have a geometrical representation. This is a big constraint for BHoM, because BHoM doesn't assume that everything can be binded to geometry. 
 
 However, for most objects it's possible to call the extension method `BH.Engine.Geometry.Query.Geometry()` and/or `BH.Engine.Geometry.Query.Geometry3D()` to get a _geometrical representation_ of the object. Despite this, it's not possible to assume that all BHoMObjects will have a geometrical representation, and this edge case needs to be dealt with in the Speckle_Adapter, as a minimum by alerting the user if no geometry was found, or returning an error/blocking the workflow.
 
 
-## Deserialisation/downloading a BHoMObject from Speckle. Possible ideas for the future
+## Deserialisation/downloading a BHoMObject from Speckle. Ideas for future development
 
 The current approach poses a problem on the receiving end (i.e. when downloading a BHoM Object that was pushed to Speckle). When pulling the object, you effectively pull a Speckle geometry (SpeckleMesh in most cases) with some JSON representation of the BHoM object. This means that the Speckle_Adapter needs to understand that what was received is a _special_ kind of SpeckleMesh that hosts BHoM data, and needs to deserialise it back to the original BHoM object rather than returning a Speckle geometry. 
 
