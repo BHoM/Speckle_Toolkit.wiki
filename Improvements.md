@@ -1,5 +1,3 @@
-
-# Improvements
 ## How does it work
 We want 3 things:
 
