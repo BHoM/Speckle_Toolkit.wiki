@@ -1,22 +1,31 @@
-## How does it work
-We want 3 things:
+# BHoM-speckle integration description
 
-1. The visualisation of the objects with some geometry in the SpeckleViewer
-1. the navigation of the serialised properties of the BHoMObjects within speckleViewer
+## Desired features
+The main desired features out of a BHoM-Speckle integration are:
+
+1. The visualisation of the objects _with some geometry_ (not just any BHoM Objects -- some are conceptual and do not have a hosting geometry) in the SpeckleViewer
+1. Navigation, filtering and grouping of BHoMObjects properties within the Speckle Viewer.
 1. The deserialisation of BHoM data on the received end with all the information.
 
-Current approach:
+Current approach.
+When wanting to upload a BHoMObject to Speckle, the current approach is:
 1. Create a SpeckleMesh (or speckleLine, etc) with the geometry representation of the BHoMObject (e.g. for a Bar, the extrusion mesh)
-1. Use the SpeckleCore serialiser to serialise bhom data and append it to the SpeckleMesh
+2. Get the Geometry of the BHoMObject and convert that to a SpeckleMesh.
+3. Use the SpeckleCore serialiser to serialise bhom data and append it to a SpeckleMesh:
     ```cs
     // Add the BHoMObject to the SpeckleObject Properties Dictionary via the Speckle Serialisation
     speckleObject.Properties.Add("BHoM", SpeckleCore.Converter.Serialise(bhomObject));
     ```
-This poses a problem on the receiving end, because receiving the object and deserialising with
-`SpeckleCore.Converter.Serialise` creates:
+4. Uploade the SpeckleMesh to speckle.
 
 
-## Meshes/extrusions
+![image](https://user-images.githubusercontent.com/6352844/70826100-014d2680-1dde-11ea-9b7f-aa07e6605b42.png)
+
+### Deserialisation/downloading a BHoMObject from Speckle
+The current approach poses a problem on the receiving end, because we receive a SpeckleMesh with BHoM data attached that needs to be detached from it and deserialised to a BHoMObject.
+
+
+### Meshes/extrusions
 We're exporting the geometry as meshes. Heavy.
 
 - How does SpeckleExtrusion work?
@@ -25,8 +34,7 @@ public SpeckleExtrusion(SpeckleObject profile, double length, bool capped, strin
 ```
 how should the `SpeckleObject` be created? As `SpeckleCurve`? How can I define the extrusion direction?
 
-## How does it work
-In order to allow the navigation of the properties in the BHoMObjects, we 
+
 
 ### SpeckleCore serialiser is slow with BHoMObjects.
 
