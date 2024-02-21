@@ -34,17 +34,20 @@ This is done more or less using the SpeckleCore serialiser to serialise bhom dat
     ```
 1. Upload the SpeckleMesh to speckle. The SpeckleMesh will be the parent object in the SpeckleViewer that hosts all the BHoM data of the actual BHoMObject that it represents.
 
-# Limitations
+# Limitations and possible future work
 
-## Not all BHoMObjects have geometry
-The mechanism explained above (the "workaround" that uses a Speckle geometry as a host for the BHoM data) is required because Speckle reasons first of all in terms of geometry. During this Toolkit first development, there was no way for speckle to host non-geometrical data. Therefore, anything uploaded to Speckle needs to have a geometrical representation. This is a big constraint for BHoM, because BHoM doesn't assume that everything can be binded to geometry. However, for most objects it's possible to call the extension method `BH.Engine.Geometry.Query.Geometry()` and/or `BH.Engine.Geometry.Query.Geometry3D()` to get a geometrical representation of the object. Despite this, it's not possible to assume that all BHoMObjects have geometry, and this edge case needs to be dealt with in the Speckle_Adapter, alerting the user as a minimum, or returning an error.
+## Restriction: not all BHoM Objects have geometry
+
+The mechanism explained above (the "workaround" that uses a Speckle geometry as a host for the BHoM data) is required because Speckle reasons first of all in terms of geometry. During this Toolkit first development, there was no way for speckle to host non-geometrical data. Therefore, anything uploaded to Speckle needs to have a geometrical representation. This is a big constraint for BHoM, because BHoM doesn't assume that everything can be binded to geometry. 
+
+However, for most objects it's possible to call the extension method `BH.Engine.Geometry.Query.Geometry()` and/or `BH.Engine.Geometry.Query.Geometry3D()` to get a _geometrical representation_ of the object. Despite this, it's not possible to assume that all BHoMObjects will have a geometrical representation, and this edge case needs to be dealt with in the Speckle_Adapter, as a minimum by alerting the user if no geometry was found, or returning an error/blocking the workflow.
 
 ## Usage of SpeckleMesh
 
 The mechanism explained above mentions the usage of a SpeckleMesh for any BHoM object. However, if the geometrical representation of the object is a simple geometry like a Point, or Line, etc., then a direct conversion to their speckle equivalent (SpecklePoint, SpeckleLine, etc.) is attempted instead of relying always on a Mesh. Not all BHoM geometrical types are supported at the moment (in fact, only a few) and in most cases this Toolkit relies on meshes.
 
 
-## Deserialisation/downloading a BHoMObject from Speckle
+## Deserialisation/downloading a BHoMObject from Speckle. Possible ideas for the future
 The current approach poses a problem on the receiving end (i.e. when downloading a BHoM Object that was pushed to Speckle). When pulling the object, you effectively pull a Speckle geometry (SpeckleMesh in most cases) with some JSON representation of the BHoM object. This means that the Speckle_Adapter needs to understand that what was received is a _special_ kind of SpeckleMesh that hosts BHoM data, and needs to deserialise it back to the original BHoM object rather than returning a Speckle geometry. 
 
 The Speckle_Adapter currently does this successfully. However, Speckle relies on many connectors in different user interfaces. In order to make them compatible with this workflows, those connectors would need modifying in order to support the same deserialisation approach (extracting the JSON BHoM data and deserialising just that). 
