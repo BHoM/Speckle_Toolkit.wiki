@@ -1,5 +1,3 @@
-# BHoM-speckle integration description
-
 ## Desired features
 The main desired features out of a BHoM-Speckle integration are:
 
