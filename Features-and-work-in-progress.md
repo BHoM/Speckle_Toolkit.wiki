@@ -16,6 +16,9 @@ If a user wants to upload a BHoMObject to Speckle, the current workflow is:
 
 ![image](https://user-images.githubusercontent.com/6352844/70826100-014d2680-1dde-11ea-9b7f-aa07e6605b42.png)
 
+![image](https://github.com/BHoM/Speckle_Toolkit/assets/6352844/8d21f892-b84a-4aa0-9137-3ef2277d7e4a)
+
+
 ## How the Speckle Toolkit works 
 
 When Pushing a BHoMObject to Speckle, what happens in the background is a sort of "workaround" that creates a parent Speckle geometry that becomes the host for the BHoM data.
