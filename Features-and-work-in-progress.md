@@ -1,4 +1,4 @@
-## Features
+# Features and current design
 During design, the main desired features that we outlined for a BHoM-Speckle integration were:
 
 1. The visualisation of the objects _with some geometry_ (not just any BHoM Objects -- some are conceptual and do not have a hosting geometry) in the SpeckleViewer
@@ -34,24 +34,24 @@ This is done more or less using the SpeckleCore serialiser to serialise bhom dat
     ```
 1. Upload the SpeckleMesh to speckle. The SpeckleMesh will be the parent object in the SpeckleViewer that hosts all the BHoM data of the actual BHoMObject that it represents.
 
-## Limitations
+# Limitations
 
-### Not all BHoMObjects have geometry
+## Not all BHoMObjects have geometry
 The mechanism explained above (the "workaround" that uses a Speckle geometry as a host for the BHoM data) is required because Speckle reasons first of all in terms of geometry. During this Toolkit first development, there was no way for speckle to host non-geometrical data. Therefore, anything uploaded to Speckle needs to have a geometrical representation. This is a big constraint for BHoM, because BHoM doesn't assume that everything can be binded to geometry. However, for most objects it's possible to call the extension method `BH.Engine.Geometry.Query.Geometry()` and/or `BH.Engine.Geometry.Query.Geometry3D()` to get a geometrical representation of the object. Despite this, it's not possible to assume that all BHoMObjects have geometry, and this edge case needs to be dealt with in the Speckle_Adapter, alerting the user as a minimum, or returning an error.
 
-### Usage of SpeckleMesh
+## Usage of SpeckleMesh
 
 The mechanism explained above mentions the usage of a SpeckleMesh for any BHoM object. However, if the geometrical representation of the object is a simple geometry like a Point, or Line, etc., then a direct conversion to their speckle equivalent (SpecklePoint, SpeckleLine, etc.) is attempted instead of relying always on a Mesh. Not all BHoM geometrical types are supported at the moment (in fact, only a few) and in most cases this Toolkit relies on meshes.
 
 
-### Deserialisation/downloading a BHoMObject from Speckle
+## Deserialisation/downloading a BHoMObject from Speckle
 The current approach poses a problem on the receiving end (i.e. when downloading a BHoM Object that was pushed to Speckle). When pulling the object, you effectively pull a Speckle geometry (SpeckleMesh in most cases) with some JSON representation of the BHoM object. This means that the Speckle_Adapter needs to understand that what was received is a _special_ kind of SpeckleMesh that hosts BHoM data, and needs to deserialise it back to the original BHoM object rather than returning a Speckle geometry. 
 
 The Speckle_Adapter currently does this successfully. However, Speckle relies on many connectors in different user interfaces. In order to make them compatible with this workflows, those connectors would need modifying in order to support the same deserialisation approach (extracting the JSON BHoM data and deserialising just that). 
 
 This is mandatory in scenarios like: user pushes BHoM structural Bars to Speckle via Grasshopper; another user wants to receive the Bars in Robot and analyse them. The Speckle Receiver in Robot is currently not designed to understand the required deserialisation, and only the SpeckleMesh of the Bars will be received, which is not useful in Robot. What would be required in this scenario is 1) to add a deserialiser in the Robot Speckle connector so it deserialises the BHoM data correctly, and 2) to add a reference to the Robot_Toolkit in the Robot Speckle connector, and use that to perform a Push to Robot within the speckle connector so the BHoM bars can be created in the Robot environment.
 
-### Geometries as Meshes
+## Geometries as Meshes
 We're exporting any BHoM geometry as Speckle Mesh. This requires to extract the geometry from the BHoM Object, and whatever the geometry is, we need to mesh it and convert it to a Speckle Mesh. The meshing can be heavy and it is not optimal. We use the [TriangleNet_Toolkit](https://github.com/BHoM/TriangleNet_Toolkit) to perform the meshing, which is neither fast nor optimal nor well maintained, but it's currently the only mesher of BHoM.
 
 However, at the time of writing the code, Speckle (1.0) offered limited alternatives to Geometrical classes that we could convert BHoM Geometries to. An attempt was made to convert BHoM Extrusion to Speckle Extrusion, but it wasn't successful (see details below). Surely this approach can be improved with newer Speckle versions. BHoM Points and Lines get successfully converted to Speckle Point and Line.
@@ -66,7 +66,7 @@ However, at the time of writing the code, Speckle (1.0) offered limited alternat
 
 
 
-### Speed limitations of the SpeckleCore serialiser with BHoMObjects
+## Speed limitations of the SpeckleCore serialiser with BHoMObjects
 
 The SpeckleCore serialiser, required when serialising the BHoM object data to append to the host Speckle geometry object, is not fast for BHoM objects.
 
