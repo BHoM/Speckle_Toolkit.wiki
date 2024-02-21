@@ -7,8 +7,8 @@ During design, the main desired features that we outlined for a BHoM-Speckle int
 
 Not all of these features were completely or efficiently implemented; please read on.
 
-## Use case example
-If a user wants to upload a BHoMObject to Speckle, the current approach is:
+## Workflow example
+If a user wants to upload a BHoMObject to Speckle, the current workflow is:
 1. Create the BHoMObject. Typically only BHoMObject that have some kind of geometry attached to them can be Pushed (for example, `BH.oM.Structure.Bar`s, but not structural results -- more on this later).
 2. Place a BHoM_Adapter component on the canvas, and select SpeckleAdapter. Provide the URL and key to connect to the Speckle Server. If authentication is required, drop a speckle connect component in the canvas and autheticate to the server with that; the session should be retained when using the Speckle_Adapter.
 3. Create a Push component, connect to it the Speckle_Adapter and the BHoM_Object(s) that you want to push. 
